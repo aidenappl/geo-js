@@ -1,0 +1,52 @@
+name: CI
+
+# Typecheck, lint, test and build, plus a check that the vendored geo-proto
+# TypeScript (src/gen) is exactly geo-proto's gen/ts at PROTO_COMMIT. Nothing
+# here publishes: `npm publish` is a person's call.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check
+    # GitHub-hosted on purpose: this repo is public, and pull requests from
+    # forks must never run on the estate's self-hosted runners.
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Vendored geo-proto is current
+        run: npm run proto:check
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build

@@ -1,0 +1,33 @@
+commands:
+    - name: run
+      description: Run the tests in watch mode
+      run: npx vitest
+      syncAfter: false
+    - name: build
+      description: Build ESM and types into dist/
+      run: npm run build
+      syncAfter: false
+    - name: test
+      description: Run the tests (vitest)
+      run: npm test
+      syncAfter: false
+    - name: fmt
+      description: Fix lint findings that eslint can fix
+      run: npx eslint . --fix
+      syncAfter: false
+    - name: vet
+      description: Typecheck and lint
+      run: npm run typecheck && npm run lint
+      syncAfter: false
+    - name: check
+      description: Everything CI runs (vendored proto, typecheck, lint, test, build)
+      run: npm run proto:check && npm run check
+      syncAfter: false
+    - name: tidy
+      description: Install dependencies
+      run: npm install
+      syncAfter: false
+    - name: proto
+      description: Re-vendor geo-proto's gen/ts (pass a commit sha to move the pin)
+      run: scripts/sync-proto.sh
+      syncAfter: false
