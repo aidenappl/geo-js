@@ -2,13 +2,13 @@
 
 TypeScript client for Geo (geo.appleby.cloud): autocomplete, forward geocoding and IP lookup for browsers and React Native.
 
-> **appleby.cloud platform** · TypeScript SDK · `@aidenappl/geo-js` (not yet published)
+> **appleby.cloud platform** · TypeScript SDK · `@aidenappleby/geo-js` (not yet published)
 
 ---
 
 ## Overview
 
-`@aidenappl/geo-js` calls Geo straight from a browser or a React Native app
+`@aidenappleby/geo-js` calls Geo straight from a browser or a React Native app
 with a frontend credential, sent as `X-Geo-Key`. That credential is either:
 - a publishable `geo_pk_` key, locked to your origins or app ids; or
 - a short-lived `geo_ft_` token that your backend mints.
@@ -23,7 +23,7 @@ It gives you:
   `GeoInvalidQueryError`.
 
 ```ts
-import { createGeoClient, createAutocomplete, approximatePosition, GeoQuotaError } from "@aidenappl/geo-js";
+import { createGeoClient, createAutocomplete, approximatePosition, GeoQuotaError } from "@aidenappleby/geo-js";
 
 const geo = createGeoClient({ key: "geo_pk_…" });
 let bias = undefined;
