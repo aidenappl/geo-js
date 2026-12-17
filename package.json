@@ -1,5 +1,5 @@
 {
-  "name": "@aidenappl/geo-js",
+  "name": "@aidenappleby/geo-js",
   "version": "0.1.0",
   "description": "TypeScript client for Geo (geo.appleby.cloud): autocomplete, forward geocoding and IP lookup for browsers and React Native",
   "license": "MIT",

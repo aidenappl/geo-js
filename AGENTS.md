@@ -2,7 +2,7 @@
 
 ## 1. What this repo is
 
-`@aidenappl/geo-js`, the TypeScript SDK for Geo, appleby.cloud's self-hosted
+`@aidenappleby/geo-js`, the TypeScript SDK for Geo, appleby.cloud's self-hosted
 geocoding and IP-location platform (API `geo-api.appleby.cloud`, dashboard
 `geo.appleby.cloud`). It is for **browsers and React Native**, which call
 Geo directly with a frontend credential: a publishable `geo_pk_` key or a
