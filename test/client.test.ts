@@ -34,7 +34,7 @@ describe("createGeoClient", () => {
     const geo = fakeGeo(() => ({ json: {} }));
     await createGeoClient({ key: pk(), fetch: geo.fetch }).forward({ query: "x" });
     expect(geo.calls[0]!.headers.has(APP_ID_HEADER)).toBe(false);
-    expect(geo.calls[0]!.url).toBe("https://geo.appleby.cloud/geo.v1.GeocodeService/Forward");
+    expect(geo.calls[0]!.url).toBe("https://geo-api.appleby.cloud/geo.v1.GeocodeService/Forward");
   });
 
   it("refuses secret keys and missing credentials", () => {
