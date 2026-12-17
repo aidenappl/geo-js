@@ -13,7 +13,7 @@ import { IpService, type LookupMeResponse } from "./gen/geo/v1/ip_pb.js";
 import { toGeoError } from "./errors.js";
 
 /** Geo's public endpoint. */
-export const DEFAULT_BASE_URL = "https://geo.appleby.cloud";
+export const DEFAULT_BASE_URL = "https://geo-api.appleby.cloud";
 
 /** The header frontend credentials travel in: `geo_pk_…` keys and `geo_ft_…` tokens. */
 export const KEY_HEADER = "X-Geo-Key";
@@ -21,7 +21,7 @@ export const KEY_HEADER = "X-Geo-Key";
 export const APP_ID_HEADER = "X-Geo-App-Id";
 
 export interface GeoClientOptions {
-  /** Geo's base URL. Defaults to https://geo.appleby.cloud. */
+  /** Geo's base URL. Defaults to https://geo-api.appleby.cloud (the API; geo.appleby.cloud is the dashboard). */
   baseUrl?: string;
   /**
    * A publishable frontend key, `geo_pk_…`, limited to your origins or app
