@@ -43,6 +43,12 @@ input.addEventListener("input", () => ac.setQuery(input.value));
 // When the user picks a suggestion: ac.endSession()
 ```
 
+### Results: source and street-level answers
+
+Every `Place` carries `source` (the `Source` enum, exported): `PHOTON` / `PLACES` for OpenStreetMap places, and for US house numbers `OPENADDRESSES` (an address point) or `TIGER` (a number estimated along its block: good to the block, not the door). `ADDRESSES` names the address index as a dataset and never appears on a result. Show `place.attribution` with results.
+
+When a query starts with a house number no data has, `res.info.houseNumberNotFound` is `true` and the results stop at street level: pin the street, not a door.
+
 ### React Native
 
 ```tsx

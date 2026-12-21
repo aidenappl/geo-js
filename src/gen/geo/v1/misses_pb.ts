@@ -4,6 +4,8 @@
 
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import { enumDesc, fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
+import type { Endpoint } from "./common_pb.js";
+import { file_geo_v1_common } from "./common_pb.js";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
 import type { Message } from "@bufbuild/protobuf";
@@ -12,7 +14,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file geo/v1/misses.proto.
  */
 export const file_geo_v1_misses: GenFile = /*@__PURE__*/
-  fileDesc("ChNnZW8vdjEvbWlzc2VzLnByb3RvEgZnZW8udjEi8QEKBE1pc3MSCgoCaWQYASABKAkSDgoGYXBwX2lkGAIgASgJEg0KBXF1ZXJ5GAMgASgJEhEKCWNvdW50cmllcxgEIAMoCRINCgVjb3VudBgFIAEoAxIiCgZzdGF0dXMYBiABKA4yEi5nZW8udjEuTWlzc1N0YXR1cxIxCg1maXJzdF9zZWVuX2F0GAcgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIwCgxsYXN0X3NlZW5fYXQYCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhMKC292ZXJyaWRlX2lkGAkgASgJImsKEUxpc3RNaXNzZXNSZXF1ZXN0EgsKA2FwcBgBIAEoCRIiCgZzdGF0dXMYAiABKA4yEi5nZW8udjEuTWlzc1N0YXR1cxIRCglwYWdlX3NpemUYAyABKAUSEgoKcGFnZV90b2tlbhgEIAEoCSJLChJMaXN0TWlzc2VzUmVzcG9uc2USHAoGbWlzc2VzGAEgAygLMgwuZ2VvLnYxLk1pc3MSFwoPbmV4dF9wYWdlX3Rva2VuGAIgASgJIlsKElJlc29sdmVNaXNzUmVxdWVzdBIMCgRtaXNzGAEgASgJEiIKBnN0YXR1cxgCIAEoDjISLmdlby52MS5NaXNzU3RhdHVzEhMKC292ZXJyaWRlX2lkGAMgASgJIjEKE1Jlc29sdmVNaXNzUmVzcG9uc2USGgoEbWlzcxgBIAEoCzIMLmdlby52MS5NaXNzKnIKCk1pc3NTdGF0dXMSGwoXTUlTU19TVEFUVVNfVU5TUEVDSUZJRUQQABIUChBNSVNTX1NUQVRVU19PUEVOEAESGAoUTUlTU19TVEFUVVNfUkVTT0xWRUQQAhIXChNNSVNTX1NUQVRVU19JR05PUkVEEAMynAEKDU1pc3Nlc1NlcnZpY2USQwoKTGlzdE1pc3NlcxIZLmdlby52MS5MaXN0TWlzc2VzUmVxdWVzdBoaLmdlby52MS5MaXN0TWlzc2VzUmVzcG9uc2USRgoLUmVzb2x2ZU1pc3MSGi5nZW8udjEuUmVzb2x2ZU1pc3NSZXF1ZXN0GhsuZ2VvLnYxLlJlc29sdmVNaXNzUmVzcG9uc2VChgEKCmNvbS5nZW8udjFCC01pc3Nlc1Byb3RvUAFaMmdpdGh1Yi5jb20vYWlkZW5hcHBsL2dlby1wcm90by9nZW4vZ28vZ2VvL3YxO2dlb3YxogIDR1hYqgIGR2VvLlYxygIGR2VvXFYx4gISR2VvXFYxXEdQQk1ldGFkYXRh6gIHR2VvOjpWMWIGcHJvdG8z", [file_google_protobuf_timestamp]);
+  fileDesc("ChNnZW8vdjEvbWlzc2VzLnByb3RvEgZnZW8udjEiowIKBE1pc3MSCgoCaWQYASABKAkSDgoGYXBwX2lkGAIgASgJEg0KBXF1ZXJ5GAMgASgJEhEKCWNvdW50cmllcxgEIAMoCRINCgVjb3VudBgFIAEoAxIiCgZzdGF0dXMYBiABKA4yEi5nZW8udjEuTWlzc1N0YXR1cxIxCg1maXJzdF9zZWVuX2F0GAcgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIwCgxsYXN0X3NlZW5fYXQYCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhMKC292ZXJyaWRlX2lkGAkgASgJEiIKCGVuZHBvaW50GAogASgOMhAuZ2VvLnYxLkVuZHBvaW50EgwKBHNvZnQYCyABKAgijwEKEUxpc3RNaXNzZXNSZXF1ZXN0EgsKA2FwcBgBIAEoCRIiCgZzdGF0dXMYAiABKA4yEi5nZW8udjEuTWlzc1N0YXR1cxIiCghlbmRwb2ludBgFIAEoDjIQLmdlby52MS5FbmRwb2ludBIRCglwYWdlX3NpemUYAyABKAUSEgoKcGFnZV90b2tlbhgEIAEoCSJLChJMaXN0TWlzc2VzUmVzcG9uc2USHAoGbWlzc2VzGAEgAygLMgwuZ2VvLnYxLk1pc3MSFwoPbmV4dF9wYWdlX3Rva2VuGAIgASgJIlsKElJlc29sdmVNaXNzUmVxdWVzdBIMCgRtaXNzGAEgASgJEiIKBnN0YXR1cxgCIAEoDjISLmdlby52MS5NaXNzU3RhdHVzEhMKC292ZXJyaWRlX2lkGAMgASgJIjEKE1Jlc29sdmVNaXNzUmVzcG9uc2USGgoEbWlzcxgBIAEoCzIMLmdlby52MS5NaXNzKnIKCk1pc3NTdGF0dXMSGwoXTUlTU19TVEFUVVNfVU5TUEVDSUZJRUQQABIUChBNSVNTX1NUQVRVU19PUEVOEAESGAoUTUlTU19TVEFUVVNfUkVTT0xWRUQQAhIXChNNSVNTX1NUQVRVU19JR05PUkVEEAMynAEKDU1pc3Nlc1NlcnZpY2USQwoKTGlzdE1pc3NlcxIZLmdlby52MS5MaXN0TWlzc2VzUmVxdWVzdBoaLmdlby52MS5MaXN0TWlzc2VzUmVzcG9uc2USRgoLUmVzb2x2ZU1pc3MSGi5nZW8udjEuUmVzb2x2ZU1pc3NSZXF1ZXN0GhsuZ2VvLnYxLlJlc29sdmVNaXNzUmVzcG9uc2VChgEKCmNvbS5nZW8udjFCC01pc3Nlc1Byb3RvUAFaMmdpdGh1Yi5jb20vYWlkZW5hcHBsL2dlby1wcm90by9nZW4vZ28vZ2VvL3YxO2dlb3YxogIDR1hYqgIGR2VvLlYxygIGR2VvXFYx4gISR2VvXFYxXEdQQk1ldGFkYXRh6gIHR2VvOjpWMWIGcHJvdG8z", [file_geo_v1_common, file_google_protobuf_timestamp]);
 
 /**
  * Miss is one normalised query that found nothing.
@@ -70,6 +72,21 @@ export type Miss = Message<"geo.v1.Miss"> & {
    * @generated from field: string override_id = 9;
    */
   overrideId: string;
+
+  /**
+   * The lookup it missed on: forward, structured, reverse or autocomplete.
+   *
+   * @generated from field: geo.v1.Endpoint endpoint = 10;
+   */
+  endpoint: Endpoint;
+
+  /**
+   * The lookup found results, but none Geo was sure of (low confidence),
+   * rather than nothing.
+   *
+   * @generated from field: bool soft = 11;
+   */
+  soft: boolean;
 };
 
 /**
@@ -96,6 +113,13 @@ export type ListMissesRequest = Message<"geo.v1.ListMissesRequest"> & {
    * @generated from field: geo.v1.MissStatus status = 2;
    */
   status: MissStatus;
+
+  /**
+   * Only misses on this endpoint; unspecified means every endpoint.
+   *
+   * @generated from field: geo.v1.Endpoint endpoint = 5;
+   */
+  endpoint: Endpoint;
 
   /**
    * @generated from field: int32 page_size = 3;

@@ -10,6 +10,7 @@ import {
   GeoQuotaError,
   GeoRateLimitError,
   KEY_HEADER,
+  Source,
 } from "../src/index.js";
 import { fakeGeo, place, type Reply } from "./fake.js";
 
@@ -28,6 +29,20 @@ describe("createGeoClient", () => {
     expect(call.headers.get(KEY_HEADER)).toBe(pk());
     expect(call.headers.get(APP_ID_HEADER)).toBe("app.trailblaze.mobile");
     expect(call.body).toMatchObject({ query: "boul", sessionId: "s1" });
+  });
+
+  it("decodes the address sources and house_number_not_found (APL-794)", async () => {
+    const geo = fakeGeo(() => ({
+      json: {
+        results: [{ ...place("1600 Pearl St, Boulder, CO"), source: "SOURCE_TIGER" }],
+        info: { houseNumberNotFound: true },
+      },
+    }));
+    const res = await createGeoClient({ key: pk(), fetch: geo.fetch }).forward({ query: "1600 pearl st boulder" });
+    expect(res.results[0]?.source).toBe(Source.TIGER);
+    expect(res.info?.houseNumberNotFound).toBe(true);
+    expect(Source.OPENADDRESSES).toBe(9);
+    expect(Source.ADDRESSES).toBe(11);
   });
 
   it("omits X-Geo-App-Id without appId", async () => {
