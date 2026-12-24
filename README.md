@@ -67,6 +67,15 @@ useEffect(() => () => ac.dispose(), [ac]);
 
 It uses only `fetch`, `Headers`, `AbortController` and timers: no DOM.
 
+Hermes has `TextEncoder` but no `TextDecoder`, and protobuf needs both. From
+0.1.3 geo-js installs a UTF-8 `TextDecoder` on `globalThis` itself when the
+runtime has none, before any generated code loads, so the app needs no
+polyfill. If a `TextDecoder` already exists (yours, or the runtime's), geo-js
+keeps it. The decoder is UTF-8 only and doesn't stream (`stream: true`
+throws). If you import `@aidenappleby/geo-js/gen/*` directly, import the
+package root first (`import "@aidenappleby/geo-js"`) so the decoder is in
+place before the descriptors load.
+
 ### Frontend tokens
 
 ```ts
