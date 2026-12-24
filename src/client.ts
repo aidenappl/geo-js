@@ -1,3 +1,5 @@
+// First: a TextDecoder for Hermes before ./gen evaluates (see polyfill.ts).
+import "./polyfill.js";
 import { createClient, type Client, type Interceptor } from "@connectrpc/connect";
 import { createConnectTransport } from "@connectrpc/connect-web";
 import type { MessageInitShape } from "@bufbuild/protobuf";

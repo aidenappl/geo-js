@@ -27,8 +27,10 @@ Plan and tasks live in Nexus: project **APL-727**, this repo **APL-737**.
   - `@bufbuild/protobuf` 2.17.0, which must match geo-proto's protoc-gen-es;
   - `@connectrpc/connect` and `@connectrpc/connect-web` 2.4.1.
 - Dev: vitest 5, eslint 10 with typescript-eslint 8, `@types/node` 24 (tests only).
-- Node 24 in CI. Consumers need `fetch`, `Headers`, `AbortController` and
-  timers, nothing else: every modern browser, React Native (Hermes), Node ≥ 20.
+- Node 24 in CI. Consumers need `fetch`, `Headers`, `AbortController`,
+  timers and `TextEncoder`, nothing else: every modern browser, React Native
+  (Hermes), Node ≥ 20. `@bufbuild/protobuf` also needs `TextDecoder`, which
+  Hermes lacks: geo-js installs its own when it's missing (see §5).
 - Generated code: geo-proto's `gen/ts`, vendored into `src/gen` at the
   commit in `PROTO_COMMIT`. geo-proto is `private` and never published, so the
   SDK ships its own copy.
@@ -44,10 +46,14 @@ src/
                     newSessionId
   ip.ts             approximateLocation / approximatePosition (cached ip/me)
   errors.ts         GeoError and subclasses, toGeoError, ErrorInfo decoding
+  polyfill.ts       installs Utf8TextDecoder on globalThis when missing (Hermes). The
+                    package's only side effect: first import of index.ts and client.ts
+  text-decoder.ts   Utf8TextDecoder: a WHATWG UTF-8 TextDecoder (fatal, ignoreBOM, no streaming)
   gen/geo/v1/       vendored geo-proto gen/ts. NEVER edit: run scripts/sync-proto.sh
 test/
   fake.ts           a fetch that answers like geo-api over Connect JSON (+ ErrorInfo)
-  *.test.ts         vitest suites
+  *.test.ts         vitest suites; hermes.test.ts loads the package with no TextDecoder,
+                    text-decoder.test.ts checks Utf8TextDecoder against Node's
 scripts/sync-proto.sh   vendor gen/ts at PROTO_COMMIT; --check for CI
 PROTO_COMMIT        the geo-proto commit src/gen comes from (full sha)
 eslint.config.js    bans browser-only globals in src/ (React Native safety)
@@ -75,6 +81,15 @@ rewrites `PROTO_COMMIT` and `src/gen`. Then run `npm run check` and commit both.
   `crypto.getRandomValues`. eslint's `no-restricted-globals` bans `window`,
   `document`, `navigator`, `location`, storage and XHR in `src/`. The `DOM`
   lib is in tsconfig for the fetch types only.
+- **TextDecoder on Hermes (APL-1180).** The generated descriptors decode
+  themselves when their module is evaluated, and protobuf throws "encoding API
+  missing" without a global `TextDecoder`. `import "./polyfill.js"` must stay
+  the **first** import of `index.ts` and of any module that imports `./gen`
+  values (today `client.ts`): ESM evaluates imports in source order. It only
+  installs when `globalThis.TextDecoder` is undefined. It is listed in
+  `package.json` `sideEffects` (everything else is side-effect free): keep the
+  two in step. Don't use protobuf's `configureTextEncoding`: deprecated, and it
+  configures only one copy of the library.
 - **JSON Connect protocol** (`useBinaryFormat: false`). React Native's fetch has
   no streaming body; unary JSON works everywhere.
 - **Errors:** every helper throws a `GeoError` subclass (via `toGeoError`).

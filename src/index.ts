@@ -1,3 +1,7 @@
+// First: installs a TextDecoder on runtimes without one (Hermes) before
+// anything below evaluates the generated descriptors. Keep it the first import.
+import "./polyfill.js";
+
 export {
   createGeoClient,
   DEFAULT_BASE_URL,
